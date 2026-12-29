@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Reasonix × DeepSeek</title>
+<style>
+  :root{color-scheme:dark;--bg:#070507;--panel:rgba(20,14,17,.94);--gilt:#d4af37;--pale:#e8c96a;--seal:#ff5a6e;--text:#f3ead8;--muted:#c9bda6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+  header{background:linear-gradient(rgba(7,5,7,.88),rgba(7,5,7,.94)),url("assets/d3m13n-back-tunnel-zenith-kept.webp") center/cover;padding:3rem 1rem 2rem;text-align:center}
+  main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .brand{color:var(--gilt);letter-spacing:.18em}
+  h1{font-family:Georgia,'Times New Roman',serif;color:var(--pale);letter-spacing:.06em;font-weight:600}
+  h2{font-family:Georgia,'Times New Roman',serif;color:var(--gilt);margin-top:2.2rem;letter-spacing:.04em}
+  section{background:var(--panel);border:1px solid var(--gilt);border-radius:8px;padding:1rem 1.25rem;margin-top:1.25rem}
+  a{color:var(--seal)}
+  nav a{margin-right:1rem}
+  code{color:var(--pale);word-break:break-all}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid var(--gilt);padding:.45rem .6rem;text-align:left}
+  th{color:var(--gilt)}
+  :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .sigil{width:140px;height:140px;border:2px solid var(--gilt);border-radius:50%;margin:1rem auto;position:relative}
+  .sigil::before{content:"𖤐";position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:var(--seal)}
+  .sigil::after{content:"";position:absolute;inset:20px;border:1px solid var(--seal);border-radius:50%}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">D3M13N 𖤐 CAPSULECRAFT</p>
+  <h1>REASONIX × DEEPSEEK</h1>
+  <div class="sigil" aria-hidden="true"></div>
+  <p>◆ Placeholder — the terminal coding-agent level.<br>
+  Reason in the shell, flash by default, pro on command.</p>
+</header>
+<main>
+  <p>Reasonix is a coding agent that runs in the terminal. The
+  DeepSeek API Docs guide wires it to DeepSeek: Node.js 20.10+, a key
+  from the DeepSeek Platform, then <code>npx reasonix code</code> in
+  the project directory — no global install. This level packages that
+  integration for D3M13N 𖤐 CAPSULECRAFT beside the Hermes level,
+  under the same grid law.</p>
+  <p><strong>Honest scope:</strong> nothing on this page installs
+  anything, runs <code>npx</code>, calls DeepSeek, or holds a key. No
+  affiliation with Reasonix or DeepSeek is claimed. The key is pasted
+  only into Reasonix's first-run wizard; this page and repo never
+  store it.</p>
+  <nav aria-label="Reasonix pages">
+    <a href="./">Site index</a>
+    <a href="./">About the founder</a>
+    <a href="./">Hermes × DeepSeek</a>
+    <a href="./">Developers</a>
+    <a href="./">GlassMAC</a>
+    <a href="./">Constitution</a>
+    <a href="https://github.com/SUPRANODE00">GitHub</a>
+  </nav>
+
+  <section aria-labelledby="config-h">
+    <h2 id="config-h">Configuration</h2>
+    <table>
+      <tr><th scope="row">Node.js</th><td>20.10+ (Windows: also Git for Windows)</td></tr>
+      <tr><th scope="row">Run</th><td><code>cd /path/to/my-project</code> then <code>npx reasonix code</code> — no global install required</td></tr>
+      <tr><th scope="row">API key</th><td>DeepSeek Platform key, first-run wizard prompt; persisted to <code>~/.reasonix/config.json</code>, no environment variable needed</td></tr>
+      <tr><th scope="row">Default model</th><td><code>DeepSeek-V4-Flash</code> — cost-efficient iteration (as supplied; verify against current DeepSeek docs)</td></tr>
+      <tr><th scope="row">/pro</th><td>Arm <code>DeepSeek-V4-Pro</code> for the next turn</td></tr>
+      <tr><th scope="row">/preset max</th><td><code>DeepSeek-V4-Pro</code> for the whole session</td></tr>
+      <tr><th scope="row">/help</th><td>Full slash-command reference</td></tr>
+    </table>
+    <p class="muted">Built by <code>grid/reasonix_deepseek.py</code> —
+    offline, stdlib-only, refuses secret-looking values, checks the
+    Node 20.10 floor by version string.</p>
+  </section>
+
+  <section aria-labelledby="key-h">
+    <h2 id="key-h">Key-storage review</h2>
+    <p>The wizard persists a live credential in plain text at
+    <code>~/.reasonix/config.json</code>. Convenience, with a cost:</p>
+    <div class="grid">
+      <p><strong>Lock it down</strong> — <code>chmod 600
+      ~/.reasonix/config.json</code>, directory private. Backups, sync
+      folders, and other local users must not read it.</p>
+      <p><strong>Never commit it</strong> — <code>~/.reasonix/</code>
+      stays out of every repository, issue, chat, and screenshot.
+      A leaked key bills usage to the owner.</p>
+      <p><strong>Dedicated key</strong> — use a revocable DeepSeek key
+      for Reasonix alone; rotate on the platform immediately if the
+      file is ever exposed.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="npx-h">
+    <h2 id="npx-h">npx safety review</h2>
+    <p><code>npx reasonix code</code> downloads the package and its
+    dependency tree from npm and executes it with your shell
+    privileges. Unpinned, it resolves to whatever is current — or
+    whatever a compromised/typosquatted package serves — at run
+    time.</p>
+    <div class="grid">
+      <p><strong>Verify and pin</strong> — confirm the exact package
+      name/publisher on npm, then pin a reviewed version:
+      <code>npx reasonix@&lt;version&gt; code</code>.</p>
+      <p><strong>First run contained</strong> — disposable
+      VM/container or scratch clone, not a tree holding secrets or
+      uncommitted work.</p>
+      <p><strong>Review the diff</strong> — a coding agent edits files
+      and may run commands. Keep the tree committed/clean so every
+      change is reviewable and revertible.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="law-h">
+    <h2 id="law-h">Level law</h2>
+    <ul>
+      <li>No network calls from the config builder; no key stored here.</li>
+      <li>Key file permission-locked (0600), never committed, rotated on exposure.</li>
+      <li>Package verified and version pinned before any npx run.</li>
+      <li>Own/consented assets only; private stays private.</li>
+      <li>No autonomous external actions — owner approval per action.</li>
+      <li>No affiliation claim; sponsorship is support, not investment.</li>
+    </ul>
+    <p class="muted">Erik Ivan Rivera AKA “S𖤐S” DBA “D3M13N 𖤐
+    CAPSULECRAFT” (owner-stated operating identity). See the
+    <a href="./">umbrella disclaimer</a>.</p>
+  </section>
+</main>
+</body>
+</html>
