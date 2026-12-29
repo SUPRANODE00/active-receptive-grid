@@ -1,0 +1,15 @@
+name: HUD enhancement (public)
+description: Improve the public HUD/demo
+labels: ["type:feature", "area:public-hud"]
+body:
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposal}
+    validations: {required: true}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Privacy
+      options:
+        - label: This needs zero private data (aliases/aggregates only)
+          required: true

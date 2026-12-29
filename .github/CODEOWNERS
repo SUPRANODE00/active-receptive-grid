@@ -1,0 +1,6 @@
+# Default owner for everything; add per-area owners as collaborators join.
+* @SUPRANODE00
+/.github/ @SUPRANODE00
+/grid/ @SUPRANODE00
+/public/ @SUPRANODE00
+/docs/ @SUPRANODE00

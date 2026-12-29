@@ -1,0 +1,15 @@
+name: Accessibility bug (public HUD)
+description: HUD is hard to use with assistive tech or keyboard
+labels: ["type:bug", "area:public-hud"]
+body:
+  - type: input
+    id: tech
+    attributes: {label: Assistive technology + browser}
+    validations: {required: true}
+  - type: input
+    id: wcag
+    attributes: {label: WCAG criterion (if known), placeholder: "2.2 AA 1.4.1 Use of Color"}
+  - type: textarea
+    id: what
+    attributes: {label: What happened / expected}
+    validations: {required: true}

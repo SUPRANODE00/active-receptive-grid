@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the grid misbehaves
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include node state transitions and timestamps if relevant. Never paste real MACs, session secrets, API keys, or internal addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: v0.1.0 or commit SHA
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [registry/leases, binary frames, HTTP API/HUD, telemetry, android, matlab, unreal, github/ci, ionos/dns, other]
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: Acceptance scenario
+      options: [T1 concurrency, T2 telemetry, T3 TTL, T4 binary auth, T5 coords, T6 leak scan, T7 backpressure, none]
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safety
+      options:
+        - label: No real MACs, session secrets, API keys, or internal addresses included
+          required: true

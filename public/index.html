@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Receptive Grid — public HUD</title>
+<style>
+  /* Okabe-Ito palette; state is triple-encoded: shape + badge text + colour,
+     never colour alone. */
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #10131a; color: #eef1f6; }
+  a, button { color: inherit; }
+  :focus-visible { outline: 3px solid #56B4E9; outline-offset: 2px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
+                     clip: rect(0 0 0 0); white-space: nowrap; }
+  .banner { padding: .8rem 1rem; border-radius: 10px; margin: 1rem 0; display: none; }
+  .banner.show { display: block; }
+  .banner.delayed { background: #3a2f10; border: 2px solid #E69F00; }
+  .banner.stale { background: #33231a; border: 2px solid #D55E00; }
+  .kpi { display: flex; height: 1.4rem; border-radius: 8px; overflow: hidden; margin: .5rem 0 1rem; }
+  .kpi div { min-width: 0; }
+  .kpi .active { background: #009E73; } .kpi .ready { background: #56B4E9; }
+  .kpi .other { background: #7a828f; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .card { border-radius: 12px; padding: 1rem; background: #171c26; border: 2px solid #39415a; }
+  .shape { width: 54px; height: 54px; margin-bottom: .5rem; }
+  .badge { display: inline-block; font-weight: 800; letter-spacing: .06em;
+           padding: .15rem .6rem; border-radius: 999px; border: 2px solid currentColor; }
+  .AVAILABLE { color: #56B4E9; } .BONDED { color: #009E73; }
+  .RESERVED { color: #E69F00; } .STALE, .OFFLINE { color: #9aa3b2; }
+  .pill { display: inline-block; border: 1px solid #4a546e; border-radius: 999px;
+          padding: .05rem .55rem; margin: .15rem .15rem 0 0; font-size: .8rem; color: #c6cede; }
+  .meta { color: #a9b4c8; font-size: .88rem; line-height: 1.55; margin-top: .5rem; }
+  button { padding: .55rem 1.1rem; border-radius: 8px; border: 2px solid #56B4E9;
+           background: transparent; font-weight: 700; cursor: pointer; margin-right: .5rem; }
+  /* Gentle breathing for ACTIVE only, max 0.5 Hz, motion-safe only. */
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.paused) .BONDED .shape { animation: breath 2s ease-in-out infinite; }
+    @keyframes breath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Active Receptive Grid — HUD</h1>
+  <p>Sanitized public status: aliases, capability tags, and aggregate counts
+     only. No device identifiers, sessions, or sensor values are published.</p>
+  <p>
+    <button id="pause" aria-pressed="false">Pause animations</button>
+    <button id="demo">Run simulated lease cycle</button>
+  </p>
+  <div id="banner" class="banner" role="status"></div>
+  <div id="kpi" aria-label="Capacity summary"></div>
+</header>
+<main>
+  <div id="grid" class="grid"></div>
+  <p class="visually-hidden" aria-live="polite" id="live"></p>
+</main>
+<footer>
+  <p class="meta" id="foot">Core version: public snapshot · activity shown in
+     coarse buckets only.</p>
+</footer>
+<script>
+"use strict";
+const SHAPES = {
+  // dashed hollow ring / solid double-ring filled / triangle+broken ring / crossed ring
+  AVAILABLE: '<svg class="shape" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="7 6"/></svg>',
+  BONDED: '<svg class="shape" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="30" r="16" fill="currentColor"/></svg>',
+  RESERVED: '<svg class="shape" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="7" fill="currentColor"/></svg>',
+  STALE: '<svg class="shape" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8 L54 50 L6 50 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="9 5"/></svg>',
+  OFFLINE: '<svg class="shape" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="4"/><path d="M15 15 L45 45 M45 15 L15 45" stroke="currentColor" stroke-width="4"/></svg>'
+};
+const BADGE = { AVAILABLE: "READY", BONDED: "ACTIVE", RESERVED: "HELD",
+                STALE: "STALE", OFFLINE: "OFFLINE" };
+let lastAggregate = "";
+
+function freshness(lastUpdated) {
+  const ageMin = (Date.now() - Date.parse(lastUpdated)) / 60000;
+  if (!isFinite(ageMin) || ageMin > 30) return "STALE";
+  if (ageMin >= 5) return "DELAYED";
+  return "LIVE";
+}
+function render(doc, simulated) {
+  const fresh = simulated ? "LIVE" : freshness(doc.last_updated);
+  const banner = document.getElementById("banner");
+  banner.className = "banner" + (fresh === "LIVE" ? "" : " show " + fresh.toLowerCase());
+  banner.textContent = fresh === "STALE"
+    ? "STALE — snapshot is over 30 minutes old or unreachable; do not treat ACTIVE as live."
+    : fresh === "DELAYED" ? "DELAYED — snapshot is 5–30 minutes old." : "";
+  const c = doc.counts || { total: doc.nodes.length, available: 0, bonded: 0, reserved: 0 };
+  const pct = n => c.total ? (100 * n / c.total) : 0;
+  document.getElementById("kpi").innerHTML =
+    `<div class="kpi" role="img" aria-label="${c.bonded} active, ${c.available} ready, of ${c.total} nodes">
+       <div class="active" style="width:${pct(c.bonded)}%"></div>
+       <div class="ready" style="width:${pct(c.available)}%"></div>
+       <div class="other" style="width:${pct(c.total - c.bonded - c.available)}%"></div></div>
+     <p class="meta">${fresh}${simulated ? " (simulated)" : ""} · ${c.bonded} active ·
+     ${c.available} ready · ${c.total} total · updated ${doc.last_updated}</p>`;
+  document.getElementById("grid").innerHTML = doc.nodes.map(n => {
+    const state = fresh === "STALE" ? "STALE" : n.status;
+    return `<article class="card ${state}" tabindex="0"
+      aria-label="${n.alias}, ${n.role}, ${BADGE[state] || state}">
+      <div class="${state}">${SHAPES[state] || SHAPES.OFFLINE}</div>
+      <span class="badge ${state}">${BADGE[state] || state}</span>
+      <div><strong>${n.alias}</strong></div>
+      <span class="pill">${n.role}</span>
+      <div class="meta">activity: ${n.bonded ? "in use" : n.available ? "idle" : "held"}</div>
+    </article>`;
+  }).join("");
+  const aggregate = `${c.bonded} active, ${c.available} ready, ${c.total} total, ${fresh}`;
+  if (aggregate !== lastAggregate) {  // announce transitions, not every poll
+    lastAggregate = aggregate;
+    document.getElementById("live").textContent = aggregate;
+  }
+}
+const DEMO = () => ({ last_updated: new Date().toISOString(),
+  counts: { total: 4, available: 4, reserved: 0, bonded: 0 },
+  nodes: ["telemetry-01|telemetry_watch", "audio-01|audio_transceiver",
+          "biometric-01|biometric_ring", "mobile-gateway-01|mobile_gateway"]
+    .map(s => { const [alias, role] = s.split("|");
+      return { alias, role, status: "AVAILABLE", available: true, bonded: false }; }) });
+
+async function load() {
+  const local = new URLSearchParams(location.search).get("local") === "1";
+  const bucket = Math.floor(Date.now() / 60000);  // minute-bucket cache bust
+  const url = local ? "/api/public-state" : `./public_state.json?v=${bucket}`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json(), false);
+  } catch (e) {
+    render({ ...DEMO(), last_updated: new Date(Date.now() - 31 * 60000).toISOString() }, false);
+  }
+}
+document.getElementById("pause").onclick = e => {
+  const paused = document.body.classList.toggle("paused");
+  e.currentTarget.setAttribute("aria-pressed", String(paused));
+  e.currentTarget.textContent = paused ? "Resume animations" : "Pause animations";
+};
+document.getElementById("demo").onclick = () => {
+  const doc = DEMO(); let tick = 0;
+  const set = (i, status) => { doc.nodes[i].status = status;
+    doc.nodes[i].available = status === "AVAILABLE";
+    doc.nodes[i].bonded = status === "BONDED";
+    doc.counts = { total: 4,
+      available: doc.nodes.filter(n => n.available).length,
+      bonded: doc.nodes.filter(n => n.bonded).length,
+      reserved: doc.nodes.filter(n => n.status === "RESERVED").length };
+    doc.last_updated = new Date().toISOString(); render(doc, true); };
+  render(doc, true);
+  const timer = setInterval(() => { tick++;
+    if (tick === 1) set(0, "RESERVED");
+    if (tick === 3) set(0, "BONDED");
+    if (tick === 6) set(0, "AVAILABLE");
+    if (tick >= 7) clearInterval(timer);
+  }, 800);
+};
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

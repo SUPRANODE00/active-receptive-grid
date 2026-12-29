@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a capability for the grid
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [registry/leases, binary frames, HTTP API/HUD, telemetry, android, matlab, unreal, github/ci, ionos/dns, other]
+  - type: dropdown
+    id: schema_impact
+    attributes:
+      label: Schema impact
+      options: ["private only", "public (needs approval)", "none"]
+      default: 2
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Boundary
+      options:
+        - label: Default is zero public-schema change
+          required: true
