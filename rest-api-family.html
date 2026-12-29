@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — REST API Family</title>
+<style>
+body{background:#070507;color:#f3ead2;font-family:Georgia,serif;margin:0;padding:2rem;line-height:1.6}
+h1,h2{color:#d4af37}.seal{color:#ff5a6e}a{color:#d4af37}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.hero{background:linear-gradient(rgba(7,5,7,.82),rgba(7,5,7,.92)),url('assets/d3m13n-back-tunnel-zenith-kept.webp') center/cover;padding:2rem;border:1px solid #d4af37}
+table{border-collapse:collapse}td,th{border:1px solid #d4af37;padding:.4rem .8rem;text-align:left}
+code{font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='1rem'" onblur="this.style.left='-9999px'">Skip to main content</a>
+<main id="main" aria-labelledby="families">
+<header class="hero">
+<p>D3M13N 𖤐 CAPSULECRAFT</p>
+<h1>REST API Family</h1>
+<p>Essential to all objectives and repositories: design, maturity,
+capability, and protocol families. Grid standard is resource-oriented,
+Richardson Level 2, REST/HTTP plus SSE streams.
+<span class="seal">◆ Placeholder</span></p>
+</header>
+<section aria-labelledby="families"><h2 id="families">The four families</h2>
+<table>
+<tr><th scope="col">Family</th><th scope="col">Members</th></tr>
+<tr><td>Design</td><td>RPC-flavored, resource-oriented, hypermedia, event-oriented</td></tr>
+<tr><td>Maturity</td><td>Richardson levels 0, 1, 2 (grid standard), 3 HATEOAS</td></tr>
+<tr><td>Capability</td><td>world, conversation, memory, grid /api/v1</td></tr>
+<tr><td>Protocol</td><td>REST/HTTP, SSE, WebSocket; gRPC/GraphQL not adopted</td></tr>
+</table></section>
+<section aria-labelledby="refactor"><h2 id="refactor">ALife Node refactor</h2>
+<table>
+<tr><th scope="col">Legacy</th><th scope="col">Level 2</th></tr>
+<tr><td><code>GET /state</code></td><td><code>GET /worlds/current</code></td></tr>
+<tr><td><code>POST /step</code></td><td><code>POST /worlds/current/ticks</code></td></tr>
+<tr><td><code>POST /memory/add</code></td><td><code>POST /memories</code></td></tr>
+<tr><td><code>POST /memory/query</code></td><td><code>GET /memories?q=</code></td></tr>
+<tr><td>tick polling</td><td><code>GET /worlds/current/stream</code> (SSE)</td></tr>
+</table>
+<p>Specification and registry only — no server started, no network
+dispatch. Every objective module and repository is tagged; an untagged
+module fails the test suite.</p>
+<p><a href="./">Site index</a> · <a href="https://github.com/SUPRANODE00">GitHub SUPRANODE00</a></p>
+</section>
+</main>
+</body>
+</html>
