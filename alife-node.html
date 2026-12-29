@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — ALife Node</title>
+<style>
+body{background:#070507;color:#f3ead2;font-family:Georgia,serif;margin:0;padding:2rem;line-height:1.6}
+h1,h2{color:#d4af37}.seal{color:#ff5a6e}a{color:#d4af37}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.hero{background:linear-gradient(rgba(7,5,7,.82),rgba(7,5,7,.92)),url('assets/d3m13n-back-tunnel-zenith-kept.webp') center/cover;padding:2rem;border:1px solid #d4af37}
+table{border-collapse:collapse}td,th{border:1px solid #d4af37;padding:.4rem .8rem;text-align:left}
+button{background:#070507;color:#d4af37;border:1px solid #d4af37;padding:.4rem 1rem;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='1rem'" onblur="this.style.left='-9999px'">Skip to main content</a>
+<main id="main" aria-labelledby="law">
+<header class="hero">
+<p>D3M13N 𖤐 CAPSULECRAFT</p>
+<h1>ALife Node</h1>
+<p>Toroidal artificial life: genome agents forage a wrapping food
+field, reproduce with mutation, and die. Original code, simulation
+only — no real organisms, no external LLM or TTS calls.</p>
+</header>
+<section><h2 id="law">Node law</h2>
+<p>Reflect and chat answer locally from insight statistics.
+Profile boundaries cap population and speed and cannot enable
+external services. Memory is a private JSONL plan, gitignored.</p>
+<table>
+<tr><th scope="col">Intent</th><th scope="col">Effect</th></tr>
+<tr><td>spawn / food / feed</td><td>Add agents or food to the torus</td></tr>
+<tr><td>press</td><td>Scatter nearby agents from a point</td></tr>
+<tr><td>pause / resume / speed</td><td>Control the tick loop</td></tr>
+<tr><td>query / reflect / chat</td><td>Local insight, no external calls</td></tr>
+</table>
+</section>
+<section><h2>Verified example</h2>
+<p>Seed 13, spawn 24, food 600, 60 ticks: population 49, 25 births,
+0 deaths, max generation 5, mean energy 94.424.</p>
+<button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true')">Pause motion</button>
+<p><a href="./">Site index</a> ·
+<a href="section508.html">Section 508</a> ·
+<a href="https://github.com/SUPRANODE00">GitHub profile</a></p>
+</section>
+<footer><p>Erik Ivan Rivera AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT".
+Simulation only; no affiliation claimed.</p></footer>
+</main>
+</body>
+</html>
