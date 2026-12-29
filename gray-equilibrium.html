@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Gray Equilibrium</title>
+<style>
+:root{--obsidian:#070507;--ivory:#f3ead2;--gilt:#d4af37;--seal:#ff5a6e;--panel:#140d12;--gray:#9a958c}
+*{box-sizing:border-box}
+body{background:var(--obsidian);color:var(--ivory);font-family:Georgia,serif;margin:0;line-height:1.6}
+a{color:var(--gilt)}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--obsidian);padding:.75rem 1rem;z-index:30}
+.skip-link:focus{left:1rem;top:1rem}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;background:rgba(7,5,7,.96);border-bottom:1px solid var(--gray)}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gilt);text-decoration:none}
+.header-nav{display:flex;gap:1rem;align-items:center}
+.header-nav a{text-decoration:none}
+.hamburger{margin-left:auto;background:var(--panel);color:var(--ivory);border:1px solid var(--gilt);border-radius:.35rem;padding:.55rem .8rem;font:inherit;cursor:pointer}
+.hamburger-icon{display:inline-block;margin-right:.45rem;color:var(--gilt);font-weight:700}
+.repo-menu{position:absolute;right:1rem;top:4.4rem;width:min(24rem,calc(100vw - 2rem));max-height:min(70vh,36rem);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--gilt);box-shadow:0 1rem 3rem rgba(0,0,0,.65);padding:1rem}
+.repo-menu[hidden]{display:none}
+.repo-menu h2{margin-top:0;color:var(--gilt);font-size:1.15rem}
+.repo-menu ul{list-style:none;margin:0;padding:0}
+.repo-menu li{border-top:1px solid rgba(212,175,55,.35);padding:.65rem 0}
+.repo-menu .meta{display:block;color:#d8c99a;font-size:.92rem}
+.badge{color:var(--seal);font-weight:700}
+main{max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+.hero{border:1px solid var(--gray);padding:1rem;background:linear-gradient(rgba(7,5,7,.35),rgba(7,5,7,.88))}
+.hero img{display:block;width:100%;height:auto;border:1px solid rgba(212,175,55,.55)}
+h1,h2{color:var(--gilt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid rgba(212,175,55,.55);padding:1rem;background:var(--panel)}
+.card h3{margin-top:0}
+@media (max-width:42rem){.header-nav>a{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="./">D3M13N 𖤐 CAPSULECRAFT</a>
+  <nav class="header-nav" aria-label="Primary">
+    <a href="./">Index</a>
+    <a href="./">Repositories</a>
+    <a href="./">Developers</a>
+    <a href="./">Sponsors</a>
+    <button class="hamburger" id="repo-menu-button" type="button" aria-expanded="false" aria-controls="repository-menu" aria-haspopup="true">
+      <span class="hamburger-icon" aria-hidden="true">☰</span>Equilibrium
+    </button>
+  </nav>
+  <nav class="repo-menu" id="repository-menu" aria-labelledby="repository-menu-heading" hidden>
+    <h2 id="repository-menu-heading">Gray Equilibrium navigation</h2>
+    <p>Scrollable menu: Hermes-left digital, gray medium, physical-right. Private repositories labeled, never linked.</p>
+    <ul>
+      <li><a href="https://github.com/SUPRANODE00/active-receptive-grid">active-receptive-grid</a><span class="meta">Public · main · public face, Pages, HUD</span></li>
+      <li><span class="badge">Private</span> active-receptive-grid-private<span class="meta">Private core · main/dev · whole tree, no public link</span></li>
+      <li><span class="badge">Private</span> hermes-capsulecraft-agent<span class="meta">Private · main · Hermes × DeepSeek level</span></li>
+      <li><a href="https://github.com/SUPRANODE00/D3m13ncapsulecraft-onion-mesh-planet">D3m13ncapsulecraft-onion-mesh-planet</a><span class="meta">Public · main · radar / planetary mesh</span></li>
+      <li><a href="https://github.com/SUPRANODE00/D3M13N-PORTAL-ISLAND">D3M13N-PORTAL-ISLAND</a><span class="meta">Public · main · portal island</span></li>
+      <li><span class="badge">Private · reported</span> ONE-D3M13N-CAPSULECRAFT<span class="meta">Private counterpart reported · no public link</span></li>
+      <li><a href="./">Repositories control page</a><span class="meta">Header navigation for users, developers, sponsors</span></li>
+      <li><a href="./">CC-VONS-001</a><span class="meta">Virtual operational network, 12 layers</span></li>
+      <li><a href="./">Operational Network Signals</a><span class="meta">Signal law, transition roles</span></li>
+      <li><a href="./">GlassMAC VHRX-004</a><span class="meta">Virtual hardware resource engine</span></li>
+      <li><a href="./">Muse Twin</a><span class="meta">Personal compartment partner</span></li>
+      <li><a href="./">ALife Node</a><span class="meta">Person-as-node simulation</span></li>
+      <li><a href="./">Duplex Translator</a><span class="meta">Compartment union loopback</span></li>
+      <li><a href="./">Receptive Compute</a><span class="meta">Compute-n-reserve, declined-cloud supervisor</span></li>
+      <li><a href="./">REST API Family</a><span class="meta">Level 2 resource standard</span></li>
+      <li><a href="section508.html">Section 508</a><span class="meta">Accessibility program, every page</span></li>
+      <li><a href="./">Signature Template</a><span class="meta">D3M13N 𖤐 CAPSULECRAFT signature variants</span></li>
+      <li><a href="./">Site index</a><span class="meta">Every leaf creation</span></li>
+      <li><a href="https://github.com/SUPRANODE00">GitHub profile SUPRANODE00</a><span class="meta">All public repositories</span></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" aria-labelledby="page-heading">
+  <section class="hero" aria-labelledby="page-heading">
+    <p>D3M13N 𖤐 CAPSULECRAFT · GRAY EQUILIBRIUM · Erik Ivan Rivera AKA “S𖤐S”</p>
+    <h1 id="page-heading">Gray Equilibrium</h1>
+    <img src="assets/d3m13n-back-tunnel-zenith-kept.webp" alt="Generated Gray Backbone illustration with perfectly spherical capsules, twin serpents, and gilt rings balancing Hermes-left digital against physical-right on obsidian">
+    <p><strong>Gray</strong> is the equilibrium — the edge between <strong>Hermes-left</strong> (digital message, inference, potential) and <strong>physical-right</strong> (hardware, execution, fiscal action), balanced by the medium source of the state and its potentials. Resources reset in the gray before processing from digital into physical action. Capsules are <strong>spherical, never oval</strong>. Use the <strong>☰ Equilibrium</strong> hamburger at the upper right.</p>
+  </section>
+  <section aria-labelledby="positions">
+    <h2 id="positions">The three positions</h2>
+    <div class="grid">
+      <article class="card"><h3>Hermes-left · digital</h3><p>Message, inference, and potential state. The resource begins here, unacted.</p></article>
+      <article class="card"><h3>Gray medium · equilibrium</h3><p>The balanced source: reset to potential, equilibrium gate, simulation first, human-in-the-loop approval.</p></article>
+      <article class="card"><h3>Physical-right · execution</h3><p>Hardware, real robot, fiscal action — reached only as a governed plan; this page and module execute nothing.</p></article>
+      <article class="card"><h3>Invisible infrared 850 nm+</h3><p>Dimensionless coupling model only. No infrared emission, zero optical power, no sensing of any person or place.</p></article>
+      <article class="card"><h3>Hardwiring &amp; externalization</h3><p>Where the gray enables the crossing: single-use HITL token bound to the simulated command; misuse quarantines.</p></article>
+      <article class="card"><h3>Outsourcing</h3><p>Booked as a plan under lawful accounting; no dispatch, no money movement, no autonomous actuation.</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="wiring">
+    <h2 id="wiring">Reset · gate · simulate · approve · plan</h2>
+    <p>Potential → reset in the gray → equilibrium gate → simulation → owner HITL token → hardwire / externalize / outsource plan. Even approved, the plan executes nothing: a real robot or fiscal action is performed by the owner under its own controls. Hash-chained audit records every transition and denial.</p>
+    <p><a href="./">Site index</a> · <a href="./">Gray Backbone</a> · <a href="./">Repositories</a> · <a href="https://github.com/SUPRANODE00">GitHub SUPRANODE00</a></p>
+  </section>
+</main>
+<script>
+(function(){
+  var button=document.getElementById('repo-menu-button');
+  var menu=document.getElementById('repository-menu');
+  function setOpen(open,focusButton){
+    menu.hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+    if(focusButton){button.focus();}
+  }
+  button.addEventListener('click',function(){setOpen(menu.hidden,false);});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&!menu.hidden){setOpen(false,true);}
+  });
+  document.addEventListener('click',function(event){
+    if(!menu.hidden&&!menu.contains(event.target)&&!button.contains(event.target)){setOpen(false,false);}
+  });
+  menu.addEventListener('click',function(event){
+    if(event.target.closest('a')){setOpen(false,false);}
+  });
+})();
+</script>
+</body>
+</html>
