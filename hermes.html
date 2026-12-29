@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Hermes Agent × DeepSeek</title>
+<style>
+  :root{color-scheme:dark;--bg:#070507;--panel:rgba(20,14,17,.94);--gilt:#d4af37;--pale:#e8c96a;--seal:#ff5a6e;--text:#f3ead8;--muted:#c9bda6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+  header{background:linear-gradient(rgba(7,5,7,.88),rgba(7,5,7,.94)),url("assets/d3m13n-back-tunnel-zenith-kept.webp") center/cover;padding:3rem 1rem 2rem;text-align:center}
+  main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .brand{color:var(--gilt);letter-spacing:.18em}
+  h1{font-family:Georgia,'Times New Roman',serif;color:var(--pale);letter-spacing:.06em;font-weight:600}
+  h2{font-family:Georgia,'Times New Roman',serif;color:var(--gilt);margin-top:2.2rem;letter-spacing:.04em}
+  section{background:var(--panel);border:1px solid var(--gilt);border-radius:8px;padding:1rem 1.25rem;margin-top:1.25rem}
+  a{color:var(--seal)}
+  nav a{margin-right:1rem}
+  code{color:var(--pale);word-break:break-all}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid var(--gilt);padding:.45rem .6rem;text-align:left}
+  th{color:var(--gilt)}
+  :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .sigil{width:140px;height:140px;border:2px solid var(--gilt);border-radius:50%;margin:1rem auto;position:relative}
+  .sigil::before{content:"𖤐";position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:var(--seal)}
+  .sigil::after{content:"";position:absolute;inset:20px;border:1px solid var(--seal);border-radius:50%}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">D3M13N 𖤐 CAPSULECRAFT</p>
+  <h1>HERMES AGENT × DEEPSEEK</h1>
+  <div class="sigil" aria-hidden="true"></div>
+  <p>◆ Placeholder — a new GitHub level for the grid.<br>
+  The messenger with winged sandals, pointed at a deep-seeking mind.</p>
+</header>
+<main>
+  <p>Hermes is an open-source AI agent built by Nous Research. The
+  DeepSeek API Docs guide wires it to DeepSeek as model provider. This
+  level packages that integration for D3M13N 𖤐 CAPSULECRAFT: a config
+  builder, an installer safety review, and a repository plan —
+  <code>hermes-capsulecraft-agent</code> — under the same grid law as
+  every other level.</p>
+  <p><strong>Honest scope:</strong> nothing on this page installs
+  anything, calls DeepSeek, or holds a key. No affiliation with Nous
+  Research or DeepSeek is claimed. The API key lives only in the
+  owner's environment; this page and repo reference it by name,
+  <code>DEEPSEEK_API_KEY</code>, never by value.</p>
+  <nav aria-label="Hermes pages">
+    <a href="./">Site index</a>
+    <a href="./">About the founder</a>
+    <a href="./">Developers</a>
+    <a href="./">GlassMAC</a>
+    <a href="./">Constitution</a>
+    <a href="https://github.com/SUPRANODE00">GitHub</a>
+  </nav>
+
+  <section aria-labelledby="config-h">
+    <h2 id="config-h">Configuration</h2>
+    <table>
+      <tr><th scope="row">Setup</th><td><code>hermes setup</code> → Quick Setup</td></tr>
+      <tr><th scope="row">Model provider</th><td>DeepSeek</td></tr>
+      <tr><th scope="row">Base URL</th><td><code>https://api.deepseek.com</code></td></tr>
+      <tr><th scope="row">Model</th><td><code>deepseek-v4-pro</code> (as supplied from the guide; verify against current DeepSeek docs)</td></tr>
+      <tr><th scope="row">API key</th><td><code>DEEPSEEK_API_KEY</code> environment variable or setup prompt only — never stored, never committed</td></tr>
+    </table>
+    <p class="muted">Built by <code>grid/hermes_deepseek.py</code> —
+    offline, stdlib-only, refuses secret-looking values.</p>
+  </section>
+
+  <section aria-labelledby="safety-h">
+    <h2 id="safety-h">Installer safety review</h2>
+    <p>The guide's quick install pipes a remote script into bash:</p>
+    <p><code>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash</code></p>
+    <div class="grid">
+      <p><strong>The risk</strong> — unreviewed remote code runs with
+      your shell privileges, and <code>main</code> can change between
+      visits. What runs today may differ tomorrow.</p>
+      <p><strong>Inspect and pin</strong> — download
+      <code>install.sh</code> first, read it, pin a commit SHA, record
+      its sha256, prefer a disposable VM/container or non-admin
+      account.</p>
+      <p><strong>Key discipline</strong> — paste the DeepSeek key only
+      at the setup prompt or in your shell environment. Never in chat,
+      issues, commits, or screenshots; rotate if ever exposed.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="repo-h">
+    <h2 id="repo-h">GitHub level — hermes-capsulecraft-agent</h2>
+    <p>A new repository, born private, public face by allowlist export.
+    Plan only: creation needs owner sign-in and App access, secret
+    scanning and push protection before first push.</p>
+    <div class="grid">
+      <p><strong>config/</strong> — example Hermes config: provider,
+      base URL, model; key by env name only. <code>.env.example</code>
+      blank.</p>
+      <p><strong>prompts/</strong> — Capsulecraft system prompts for the
+      agent level. No secrets, no private identifiers.</p>
+      <p><strong>grid_bridge/</strong> — read-only grid status adapter;
+      owner approval gate before any action, ever.</p>
+      <p><strong>tests/ + workflows</strong> — config-builder and
+      leak-scan tests, CI with SHA-pinned actions.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="law-h">
+    <h2 id="law-h">Level law</h2>
+    <ul>
+      <li>No network calls from the config builder; no key stored.</li>
+      <li>Install script inspected and pinned before any use.</li>
+      <li>Own/consented assets only; private stays private.</li>
+      <li>No autonomous external actions — owner approval per action.</li>
+      <li>No affiliation claim; sponsorship is support, not investment.</li>
+    </ul>
+    <p class="muted">Erik Ivan Rivera AKA “S𖤐S” DBA “D3M13N 𖤐
+    CAPSULECRAFT” (owner-stated operating identity). See the
+    <a href="./">umbrella disclaimer</a>.</p>
+  </section>
+</main>
+</body>
+</html>
