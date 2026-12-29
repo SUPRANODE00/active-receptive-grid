@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Repositories</title>
+<style>
+:root{--obsidian:#070507;--ivory:#f3ead2;--gilt:#d4af37;--seal:#ff5a6e;--panel:#140d12}
+*{box-sizing:border-box}
+body{background:var(--obsidian);color:var(--ivory);font-family:Georgia,serif;margin:0;line-height:1.6}
+a{color:var(--gilt)}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--obsidian);padding:.75rem 1rem;z-index:30}
+.skip-link:focus{left:1rem;top:1rem}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;background:rgba(7,5,7,.96);border-bottom:1px solid var(--gilt)}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gilt);text-decoration:none}
+.header-nav{display:flex;gap:1rem;align-items:center}
+.header-nav a{text-decoration:none}
+.hamburger{margin-left:auto;background:var(--panel);color:var(--ivory);border:1px solid var(--gilt);border-radius:.35rem;padding:.55rem .8rem;font:inherit;cursor:pointer}
+.hamburger-icon{display:inline-block;margin-right:.45rem;color:var(--gilt);font-weight:700}
+.repo-menu{position:absolute;right:1rem;top:4.4rem;width:min(24rem,calc(100vw - 2rem));max-height:min(70vh,36rem);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--gilt);box-shadow:0 1rem 3rem rgba(0,0,0,.65);padding:1rem}
+.repo-menu[hidden]{display:none}
+.repo-menu h2{margin-top:0;color:var(--gilt);font-size:1.15rem}
+.repo-menu ul{list-style:none;margin:0;padding:0}
+.repo-menu li{border-top:1px solid rgba(212,175,55,.35);padding:.65rem 0}
+.repo-menu .meta{display:block;color:#d8c99a;font-size:.92rem}
+.badge{color:var(--seal);font-weight:700}
+main{max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+.hero{border:1px solid var(--gilt);padding:1rem;background:linear-gradient(rgba(7,5,7,.35),rgba(7,5,7,.88))}
+.hero img{display:block;width:100%;height:auto;border:1px solid rgba(212,175,55,.55)}
+h1,h2{color:var(--gilt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid rgba(212,175,55,.55);padding:1rem;background:var(--panel)}
+.card h3{margin-top:0}
+@media (max-width:42rem){.header-nav>a{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="./">D3M13N 𖤐 CAPSULECRAFT</a>
+  <nav class="header-nav" aria-label="Primary">
+    <a href="./">Index</a>
+    <a href="./">Developers</a>
+    <a href="./">Sponsors</a>
+    <button class="hamburger" id="repo-menu-button" type="button" aria-expanded="false" aria-controls="repository-menu" aria-haspopup="true">
+      <span class="hamburger-icon" aria-hidden="true">☰</span>Repositories
+    </button>
+  </nav>
+  <nav class="repo-menu" id="repository-menu" aria-labelledby="repository-menu-heading" hidden>
+    <h2 id="repository-menu-heading">Repository navigation</h2>
+    <p>Scrollable menu of repositories created or currently advancing. Private repositories are labeled and not linked.</p>
+    <ul>
+      <li><a href="https://github.com/SUPRANODE00/active-receptive-grid">active-receptive-grid</a><span class="meta">Public · public HUD, Pages, developers and sponsors</span></li>
+      <li><span class="badge">Private</span> active-receptive-grid-private<span class="meta">Private core · no public link</span></li>
+      <li><span class="badge">Private</span> hermes-capsulecraft-agent<span class="meta">Private · Hermes × DeepSeek level · no public link</span></li>
+      <li><a href="https://github.com/SUPRANODE00/D3m13ncapsulecraft-onion-mesh-planet">D3m13ncapsulecraft-onion-mesh-planet</a><span class="meta">Public · Capsulecraft radar / planetary mesh</span></li>
+      <li><a href="https://supranode00.github.io/D3m13ncapsulecraft-onion-mesh-planet/radar.html">Capsulecraft Radar page</a><span class="meta">Public Pages · Global 3D Radar Mesh</span></li>
+      <li><a href="https://github.com/SUPRANODE00/D3M13N-PORTAL-ISLAND">D3M13N-PORTAL-ISLAND</a><span class="meta">Public · portal island / Red Planet Earth Emulator</span></li>
+      <li><a href="https://github.com/SUPRANODE00">capsulecraft</a><span class="meta">Federation · role pending owner confirmation · via GitHub profile</span></li>
+      <li><a href="https://github.com/SUPRANODE00">capsulecraft-runtime</a><span class="meta">Federation · runtime role pending confirmation · via GitHub profile</span></li>
+      <li><a href="https://github.com/SUPRANODE00">AXIS-TCET-Continuity-Mesh</a><span class="meta">Federation · continuity mesh · via GitHub profile</span></li>
+      <li><a href="https://github.com/SUPRANODE00">D3M13N-CAPSULECRAFT-ARENA</a><span class="meta">Federation · arena · via GitHub profile</span></li>
+      <li><a href="https://github.com/SUPRANODE00">D3M13N-CAPSULECRAFT-ORIGIN-PILLAR-POTENTIALS</a><span class="meta">Federation · origin pillar potentials · via GitHub profile</span></li>
+      <li><a href="https://github.com/SUPRANODE00">MODULE4-OC-EDGE-NODE</a><span class="meta">Federation · edge node module · via GitHub profile</span></li>
+      <li><span class="badge">Private · reported</span> ONE-D3M13N-CAPSULECRAFT<span class="meta">Private counterpart reported · no public link</span></li>
+      <li><a href="https://github.com/SUPRANODE00">GitHub profile SUPRANODE00</a><span class="meta">All public repositories and sponsor review</span></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" aria-labelledby="page-heading">
+  <section class="hero" aria-labelledby="page-heading">
+    <p>D3M13N 𖤐 CAPSULECRAFT · Erik Ivan Rivera AKA “S𖤐S”</p>
+    <h1 id="page-heading">Repositories Control Introduction</h1>
+    <img src="assets/d3m13n-back-tunnel-zenith-kept.webp" alt="Generated luxury illuminism control console with twin black-and-gold serpents guarding a red wireframe globe inside concentric gilt rings">
+    <p>Use the <strong>☰ Repositories</strong> hamburger navigation at the upper right to open the scrollable repository menu. Users, developers, and sponsors can view the public repositories created and currently advancing; private repositories are named only as private, with no public link and no private contents exposed.</p>
+  </section>
+  <section aria-labelledby="audiences">
+    <h2 id="audiences">For users, developers, and sponsors</h2>
+    <div class="grid">
+      <article class="card"><h3>Users</h3><p>Start with the public grid, radar, and portal pages. Public surfaces show sanitized aliases and aggregates only.</p><p><a href="https://supranode00.github.io/active-receptive-grid/">Open public grid Pages</a></p></article>
+      <article class="card"><h3>Developers</h3><p>Fork the public repository, review the developer side, and propose changes through issues, discussions, and pull requests.</p><p><a href="./">Developer side</a></p></article>
+      <article class="card"><h3>Sponsors</h3><p>Review public work and sponsorship scope. Sponsorship is support, not investment; no guaranteed returns, equity, or control.</p><p><a href="./">Sponsors page</a></p></article>
+    </div>
+  </section>
+  <section aria-labelledby="boundaries">
+    <h2 id="boundaries">Visibility boundaries</h2>
+    <p>GitHub visibility is per-repository, not per-branch. The private core and private agent repositories remain private; this page does not link to them or disclose identifiers, secrets, sensor data, or private contents. Federation entries whose exact role or visibility is pending owner confirmation route through the public GitHub profile rather than an unverified deep link.</p>
+    <p><a href="./">Site index</a> · <a href="https://github.com/SUPRANODE00">GitHub SUPRANODE00</a></p>
+  </section>
+</main>
+<script>
+(function(){
+  var button=document.getElementById('repo-menu-button');
+  var menu=document.getElementById('repository-menu');
+  function setOpen(open,focusButton){
+    menu.hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+    if(focusButton){button.focus();}
+  }
+  button.addEventListener('click',function(){setOpen(menu.hidden,false);});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&!menu.hidden){setOpen(false,true);}
+  });
+  document.addEventListener('click',function(event){
+    if(!menu.hidden&&!menu.contains(event.target)&&!button.contains(event.target)){setOpen(false,false);}
+  });
+  menu.addEventListener('click',function(event){
+    if(event.target.closest('a')){setOpen(false,false);}
+  });
+})();
+</script>
+</body>
+</html>
