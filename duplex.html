@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Duplex Translator · Compartment Union</title>
+<style>
+  :root{color-scheme:dark;--bg:#070507;--panel:rgba(20,14,17,.94);--gilt:#d4af37;--pale:#e8c96a;--seal:#ff5a6e;--text:#f3ead8;--muted:#c9bda6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+  header{background:linear-gradient(rgba(7,5,7,.88),rgba(7,5,7,.94)),url("assets/d3m13n-back-tunnel-zenith-kept.webp") center/cover;padding:3rem 1rem 2rem;text-align:center}
+  main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .brand{color:var(--gilt);letter-spacing:.18em}
+  h1{font-family:Georgia,'Times New Roman',serif;color:var(--pale);letter-spacing:.06em;font-weight:600}
+  h2{font-family:Georgia,'Times New Roman',serif;color:var(--gilt);margin-top:2.2rem;letter-spacing:.04em}
+  section{background:var(--panel);border:1px solid var(--gilt);border-radius:8px;padding:1rem 1.25rem;margin-top:1.25rem}
+  a{color:var(--seal)}
+  nav a{margin-right:1rem}
+  code{color:var(--pale);word-break:break-all}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid var(--gilt);padding:.45rem .6rem;text-align:left}
+  th{color:var(--gilt)}
+  :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .sigil{width:140px;height:140px;border:2px solid var(--gilt);border-radius:50%;margin:1rem auto;position:relative}
+  .sigil::before{content:"𖤐";position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:var(--seal)}
+  .sigil::after{content:"";position:absolute;inset:20px;border:1px solid var(--seal);border-radius:50%}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">D3M13N 𖤐 CAPSULECRAFT</p>
+  <h1>DUPLEX TRANSLATOR · COMPARTMENT UNION</h1>
+  <div class="sigil" aria-hidden="true"></div>
+  <p>◆ Placeholder — loop-automated complex duplex translator above,<br>
+  detachment / mobilization-routing piping compartment union below.</p>
+</header>
+<main>
+  <p>Two layers, one module. The signal layer translates bidirectionally
+  between the grid's own node dialects and loops frames back to verify
+  them. The physical layer models quick-disconnect compartment unions —
+  align, couple, loop-test, seal into union, depressurize, detach — and
+  plans mobilization routing without dispatching anything.</p>
+  <p><strong>Honest scope:</strong> software model for the owner's own
+  nodes and compartments only. No RF transmission or reception, no
+  external control, no actuation of real hardware, no affiliation with
+  any test-equipment or piping manufacturer. Pressure and flow are
+  abstract model units, labeled simulated.</p>
+  <nav aria-label="Duplex pages">
+    <a href="./">Site index</a>
+    <a href="./">About the founder</a>
+    <a href="./">GlassMAC</a>
+    <a href="./">Constitution</a>
+    <a href="./">Developers</a>
+    <a href="https://github.com/SUPRANODE00">GitHub</a>
+  </nav>
+
+  <section aria-labelledby="signal-h">
+    <h2 id="signal-h">Signal layer — duplex translation</h2>
+    <table>
+      <tr><th scope="row">grid_ndjson_v1</th><td>Telemetry/lease frames: schema_v=1, alias, seq, ts_ms, status, op</td></tr>
+      <tr><th scope="row">binary_frame_v1</th><td>Lease opcode frames: reserve 0x01 · release 0x02 · heartbeat 0x03 · ttl_evict 0x04, 13-byte header</td></tr>
+      <tr><th scope="row">hud_public_v1</th><td>Sanitized public face: alias / status / seq / ts only</td></tr>
+      <tr><th scope="row">Loopback test</th><td>Translate forth and back; canonical fields alias/seq/ts_ms/status must survive the round trip</td></tr>
+      <tr><th scope="row">Alias-only</th><td>MAC, serial, GPS, microphone, session, secret, bio, and address keys rejected anywhere in a frame</td></tr>
+    </table>
+    <p class="muted">Built by <code>grid/duplex_translator.py</code> —
+    offline, stdlib-only, no radio or network code.</p>
+  </section>
+
+  <section aria-labelledby="union-h">
+    <h2 id="union-h">Physical layer — compartment union FSM</h2>
+    <p><code>DETACHED → ALIGNING → COUPLED → LOOP_TEST → IN_UNION</code>,
+    detachment through <code>DETACHING</code>, quarantine reachable from
+    every state.</p>
+    <div class="grid">
+      <p><strong>Owner approval gates</strong> — coupling, sealing into
+      union, detachment, and quarantine release require the owner plus
+      explicit approval; denials are audit-logged.</p>
+      <p><strong>Seal preconditions</strong> — IN_UNION requires a passed
+      loopback test and a passed leak check on that compartment.</p>
+      <p><strong>Detachment safety</strong> — refused while pressure or
+      flow is reported above zero. Depressurize first, as a real pipe
+      union demands.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="routing-h">
+    <h2 id="routing-h">Mobilization routing</h2>
+    <table>
+      <tr><th scope="row">IN_UNION</th><td>Direct route</td></tr>
+      <tr><th scope="row">COUPLED / LOOP_TEST / ALIGNING</th><td>Via union gate — seal into IN_UNION first</td></tr>
+      <tr><th scope="row">DETACHED</th><td>Via staging — align, couple, loop-test, seal</td></tr>
+      <tr><th scope="row">QUARANTINED / unknown</th><td>Blocked, never routed</td></tr>
+    </table>
+    <p>The plan records owner approval and carries
+    <code>dispatch: false</code> — planning only. Nothing is dispatched,
+    routed, or actuated by this module.</p>
+  </section>
+
+  <section aria-labelledby="law-h">
+    <h2 id="law-h">Module law</h2>
+    <ul>
+      <li>Own nodes and compartments only; alias-only frames.</li>
+      <li>No RF transmission, no external control, no hardware actuation.</li>
+      <li>Hash-chained audit over translations, transitions, denials, plans.</li>
+      <li>Public summary is aggregate counts only.</li>
+      <li>Owner review before this page joins the public manifest.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p class="muted" style="text-align:center;padding:1rem">D3M13N 𖤐 CAPSULECRAFT — Erik Ivan Rivera AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT" · simulated/model values labeled · no guaranteed returns</p>
+</footer>
+</body>
+</html>
