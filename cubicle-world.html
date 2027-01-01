@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Cubicle World</title>
+<style>
+:root{--obsidian:#070507;--ivory:#f3ead2;--gilt:#d4af37;--seal:#ff5a6e;--panel:#140d12;--gray:#9a958c}
+*{box-sizing:border-box}
+body{background:var(--obsidian);color:var(--ivory);font-family:Georgia,serif;margin:0;line-height:1.6}
+a{color:var(--gilt)}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--obsidian);padding:.75rem 1rem;z-index:30}
+.skip-link:focus{left:1rem;top:1rem}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;background:rgba(7,5,7,.96);border-bottom:1px solid var(--gray)}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gilt);text-decoration:none}
+.header-nav{display:flex;gap:1rem;align-items:center}
+.header-nav a{text-decoration:none}
+.hamburger{margin-left:auto;background:var(--panel);color:var(--ivory);border:1px solid var(--gilt);border-radius:.35rem;padding:.55rem .8rem;font:inherit;cursor:pointer}
+.hamburger-icon{display:inline-block;margin-right:.45rem;color:var(--gilt);font-weight:700}
+.repo-menu{position:absolute;right:1rem;top:4.4rem;width:min(24rem,calc(100vw - 2rem));max-height:min(70vh,36rem);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--gilt);box-shadow:0 1rem 3rem rgba(0,0,0,.65);padding:1rem}
+.repo-menu[hidden]{display:none}
+.repo-menu h2{margin-top:0;color:var(--gilt);font-size:1.15rem}
+.repo-menu ul{list-style:none;margin:0;padding:0}
+.repo-menu li{border-top:1px solid rgba(212,175,55,.35);padding:.65rem 0}
+.repo-menu .meta{display:block;color:#d8c99a;font-size:.92rem}
+.badge{color:var(--seal);font-weight:700}
+main{max-width:72rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+.hero{border:1px solid var(--gray);padding:1rem;background:linear-gradient(rgba(7,5,7,.35),rgba(7,5,7,.88))}
+.hero img{display:block;width:100%;height:auto;border:1px solid rgba(212,175,55,.55)}
+h1,h2{color:var(--gilt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid rgba(212,175,55,.55);padding:1rem;background:var(--panel)}
+.card h3{margin-top:0}
+canvas{display:block;width:100%;max-width:34rem;height:auto;background:#0d0810;border:1px solid var(--gilt)}
+.walk-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.walk-controls button{background:var(--panel);color:var(--ivory);border:1px solid var(--gilt);border-radius:.35rem;padding:.6rem .9rem;font:inherit;cursor:pointer}
+@media (max-width:42rem){.header-nav>a{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="./">D3M13N 𖤐 CAPSULECRAFT</a>
+  <nav class="header-nav" aria-label="Primary">
+    <a href="./">Index</a>
+    <a href="./">Repositories</a>
+    <a href="./">Potentials</a>
+    <a href="./">Pentacycle</a>
+    <button class="hamburger" id="repo-menu-button" type="button" aria-expanded="false" aria-controls="repo-menu" aria-haspopup="true"><span class="hamburger-icon" aria-hidden="true">☰</span>Cubicle World</button>
+  </nav>
+  <nav class="repo-menu" id="repo-menu" aria-label="Cubicle world navigation" hidden>
+    <h2>Navigate</h2>
+    <ul>
+      <li><a href="./">Site Index</a><span class="meta">All creations</span></li>
+      <li><a href="./">Pentacycle</a><span class="meta">Hall · Board · Grid · Tower · Showcase</span></li>
+      <li><a href="./">Antipodal Grid</a><span class="meta">Anchored 3D space-grid</span></li>
+      <li><a href="./">ALife Node</a><span class="meta">Person-as-node student</span></li>
+      <li><a href="./">Gray Equilibrium</a><span class="meta">Hermes-left · physical-right</span></li>
+      <li><a href="section508.html">Section 508</a><span class="meta">Accessibility program</span></li>
+      <li><a href="https://github.com/SUPRANODE00">GitHub Profile</a><span class="meta">SUPRANODE00</span></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1>Cubicle World</h1>
+    <p><span class="badge">CUBICLE-WORLD-001</span> Contained-world-server reality-emulator: walk around the anchored 3D cubicle and interface with ALife potential-presence intelligences. Simulation only — no mind reading, no infrared emission, no dispatch.</p>
+    <img src="assets/d3m13n-back-tunnel-zenith-kept.webp" alt="D3M13N Capsulecraft spherical capsules, spherical never oval, inside the anchored cubicle world">
+    <p>Capsules spherical, never oval — standing rule.</p>
+  </section>
+  <section aria-labelledby="walk">
+    <h2 id="walk">Walk the Anchored Cubicle</h2>
+    <p>Focus the cubicle, then walk with <strong>W A S D</strong> or arrow keys; <strong>Q / E</strong> turn. Buttons below do the same. You are the human medium and potential-gate presence at the VR tunnel origin-node-port; gold circles are spherical capsules, horned potentials hold their inverted-cross realms.</p>
+    <canvas id="cubicle" width="544" height="544" tabindex="0" role="img" aria-label="Top-down anchored 3D cubicle grid. Human presence near the south wall facing north; two horned ALife potentials near the north corners. Use W A S D to walk, Q and E to turn."></canvas>
+    <div class="walk-controls" role="group" aria-label="Walk controls">
+      <button type="button" data-key="w">Forward (W)</button>
+      <button type="button" data-key="a">Left (A)</button>
+      <button type="button" data-key="s">Back (S)</button>
+      <button type="button" data-key="d">Right (D)</button>
+      <button type="button" data-key="q">Turn left (Q)</button>
+      <button type="button" data-key="e">Turn right (E)</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Presence anchored at the origin-node-port. Potentials in view: potential-alpha, potential-beta.</p>
+  </section>
+  <section aria-labelledby="potentials">
+    <h2 id="potentials">Potential-Presence Intelligences</h2>
+    <div class="grid">
+      <article class="card"><h3>Optic-Receptive POV</h3><p>Each ALife potential holds its own point of view — 120° field, 6 m range — and sees the human presence in return. No camera, no sensing.</p></article>
+      <article class="card"><h3>Bot-Head Intelligence</h3><p>Complex bot-head reserving and computing intelligence: reserves units, computes from express variants, returns to receptive.</p></article>
+      <article class="card"><h3>Express Variants → Ki</h3><p>Desire, notice, imagination, and intent charge the generating Ki before the disparate-firing thermo/infrared potential-equilibrium chamber. Infrared 850 nm+ modelled only, emission off.</p></article>
+      <article class="card"><h3>Horns &amp; Inverted-Cross Realms</h3><p>Each character carries its own inverted-cross realm; horns give recognition to the advancing pursuit of Lucifer, thrust piercing through the heavens across declined elevations, piping into the backplanes.</p></article>
+      <article class="card"><h3>Empathy Compartment Avatar</h3><p>Emotional comprehensive empathy essential variables: resonance, valence, arousal, comprehension, compassion, boundary clarity, consent, presence anchoring, medium conductance, potential-gate opening, Ki receptivity, equilibrium calm, recognition, care intent, listening openness, return to origin.</p></article>
+      <article class="card"><h3>VR Tunnel Presence</h3><p>Origin-node-port presence module representing the human as medium and potential-gate presence around the cubicle. Simulation only; empathy from simulated signals, never mind reading.</p></article>
+    </div>
+  </section>
+  <footer><p>D3M13N 𖤐 CAPSULECRAFT — Erik Ivan Rivera AKA “S𖤐S”. Owner review, not in public.manifest yet.</p></footer>
+</main>
+<script>
+(function(){
+  var button=document.getElementById('repo-menu-button');
+  var menu=document.getElementById('repo-menu');
+  function close(){menu.hidden=true;button.setAttribute('aria-expanded','false');}
+  button.addEventListener('click',function(){
+    var open=menu.hidden;
+    menu.hidden=!open;
+    button.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&!menu.hidden){close();button.focus();}
+  });
+  document.addEventListener('click',function(event){
+    if(!menu.hidden&&!menu.contains(event.target)&&event.target!==button&&!button.contains(event.target)){close();}
+  });
+  menu.addEventListener('click',function(event){if(event.target.closest('a')){close();}});
+
+  var canvas=document.getElementById('cubicle');
+  var ctx=canvas.getContext('2d');
+  var status=document.getElementById('status');
+  var human={x:0,y:-2.5,yaw:90};
+  var potentials=[
+    {alias:'potential-alpha',x:-1.5,y:1.5,ki:0.755},
+    {alias:'potential-beta',x:1.5,y:1.5,ki:0.625}
+  ];
+  function px(x){return (x+3)/6*canvas.width;}
+  function py(y){return canvas.height-(y+3)/6*canvas.height;}
+  function draw(){
+    ctx.fillStyle='#0d0810';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle='rgba(212,175,55,.35)';ctx.lineWidth=1;
+    for(var i=0;i<=12;i++){
+      ctx.beginPath();ctx.moveTo(i*canvas.width/12,0);ctx.lineTo(i*canvas.width/12,canvas.height);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*canvas.height/12);ctx.lineTo(canvas.width,i*canvas.height/12);ctx.stroke();
+    }
+    ctx.strokeStyle='#d4af37';ctx.lineWidth=3;
+    ctx.strokeRect(2,2,canvas.width-4,canvas.height-4);
+    var yaw=human.yaw*Math.PI/180;
+    ctx.fillStyle='rgba(212,175,55,.18)';
+    ctx.beginPath();ctx.moveTo(px(human.x),py(human.y));
+    ctx.arc(px(human.x),py(human.y),canvas.width*0.45,-yaw-1.05,-yaw+1.05);
+    ctx.closePath();ctx.fill();
+    potentials.forEach(function(p){
+      ctx.strokeStyle='#ff5a6e';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(px(p.x)-12,py(p.y)-16);ctx.lineTo(px(p.x)-20,py(p.y)-34);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(px(p.x)+12,py(p.y)-16);ctx.lineTo(px(p.x)+20,py(p.y)-34);ctx.stroke();
+      ctx.fillStyle='#d4af37';
+      ctx.beginPath();ctx.arc(px(p.x),py(p.y),18,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#f3ead2';ctx.font='13px Georgia';ctx.textAlign='center';
+      ctx.fillText(p.alias+' Ki '+p.ki.toFixed(2),px(p.x),py(p.y)+36);
+    });
+    ctx.fillStyle='#f3ead2';
+    ctx.beginPath();ctx.arc(px(human.x),py(human.y),13,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#070507';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(px(human.x),py(human.y));
+    ctx.lineTo(px(human.x)+Math.cos(yaw)*26,py(human.y)-Math.sin(yaw)*26);ctx.stroke();
+    ctx.fillStyle='#d4af37';ctx.font='13px Georgia';ctx.textAlign='center';
+    ctx.fillText('human medium · potential-gate',px(human.x),py(human.y)+32);
+  }
+  function seen(){
+    return potentials.filter(function(p){
+      var dx=p.x-human.x,dy=p.y-human.y;
+      var heading=Math.atan2(dy,dx)*180/Math.PI;
+      var diff=((heading-human.yaw+180)%360+360)%360-180;
+      return Math.hypot(dx,dy)<=6&&Math.abs(diff)<=60;
+    }).map(function(p){return p.alias;});
+  }
+  function walk(key){
+    var yaw=human.yaw*Math.PI/180;
+    var f=[Math.cos(yaw),Math.sin(yaw)],r=[Math.sin(yaw),-Math.cos(yaw)];
+    var moves={w:f,s:[-f[0],-f[1]],d:r,a:[-r[0],-r[1]]};
+    if(key==='q'){human.yaw=(human.yaw+15)%360;}
+    else if(key==='e'){human.yaw=(human.yaw-15+360)%360;}
+    else if(moves[key]){
+      var nx=human.x+moves[key][0]*0.5,ny=human.y+moves[key][1]*0.5;
+      if(nx>=-3&&nx<=3&&ny>=-3&&ny<=3){human.x=nx;human.y=ny;}
+    }else{return;}
+    draw();
+    var view=seen();
+    status.textContent='Presence at x '+human.x.toFixed(1)+', y '+human.y.toFixed(1)+', facing '+Math.round(human.yaw)+' degrees. Potentials in view: '+(view.length?view.join(', '):'none')+'.';
+  }
+  canvas.addEventListener('keydown',function(event){
+    var map={w:'w',a:'a',s:'s',d:'d',q:'q',e:'e',ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};
+    var key=map[event.key]||map[event.key.toLowerCase()];
+    if(key){event.preventDefault();walk(key);}
+  });
+  document.querySelectorAll('.walk-controls button').forEach(function(btn){
+    btn.addEventListener('click',function(){walk(btn.getAttribute('data-key'));});
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
